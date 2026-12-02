@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Burger House | برجر هاوس</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">BURGER <span>HOUSE</span></a>
+    <nav>
+      <a href="#menu">المنيو</a>
+      <a href="#order">سلة الطلب</a>
+      <a href="page2.html">لوحة الإدارة</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">طازة • سخن • لذيذ</p>
+      <h1>طعم يخلّيك ترجع تاني</h1>
+      <p>اختار وجبتك واطلبها بسهولة.</p>
+      <a class="button" href="#menu">شوف المنيو</a>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">اختياراتنا</p>
+          <h2>المنيو</h2>
+        </div>
+        <span class="muted">أسعار بالجنيه المصري</span>
+      </div>
+
+      <h3 class="category-title">المقبلات</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <div class="food-emoji">🍟</div>
+          <h3>بطاطس مقلية</h3>
+          <p>بطاطس ذهبية ومقرمشة.</p>
+          <div class="food-bottom"><strong>35 جنيه</strong><button onclick="addToCart('بطاطس مقلية',35)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🧅</div>
+          <h3>حلقات بصل</h3>
+          <p>حلقات بصل مقرمشة.</p>
+          <div class="food-bottom"><strong>45 جنيه</strong><button onclick="addToCart('حلقات بصل',45)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🧀</div>
+          <h3>أصابع موزاريلا</h3>
+          <p>أصابع جبنة ساخنة.</p>
+          <div class="food-bottom"><strong>60 جنيه</strong><button onclick="addToCart('أصابع موزاريلا',60)">أضف للسلة</button></div>
+        </article>
+      </div>
+
+      <h3 class="category-title">المشروبات</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <div class="food-emoji">🥤</div>
+          <h3>كولا</h3>
+          <p>مشروب غازي بارد.</p>
+          <div class="food-bottom"><strong>25 جنيه</strong><button onclick="addToCart('كولا',25)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🍋</div>
+          <h3>ليمون بالنعناع</h3>
+          <p>ليمون منعش بالنعناع.</p>
+          <div class="food-bottom"><strong>40 جنيه</strong><button onclick="addToCart('ليمون بالنعناع',40)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🧃</div>
+          <h3>عصير مانجو</h3>
+          <p>عصير مانجو مثلج.</p>
+          <div class="food-bottom"><strong>45 جنيه</strong><button onclick="addToCart('عصير مانجو',45)">أضف للسلة</button></div>
+        </article>
+      </div>
+
+      <h3 class="category-title">الأكل</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <div class="food-emoji">🍔</div>
+          <h3>برجر مشوي</h3>
+          <p>برجر مشوي بطعم مميز.</p>
+          <div class="food-bottom"><strong>120 جنيه</strong><button onclick="addToCart('برجر مشوي',120)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🥩</div>
+          <h3>كفتة مشوية</h3>
+          <p>كفتة مشوية بتتبيلة خاصة.</p>
+          <div class="food-bottom"><strong>150 جنيه</strong><button onclick="addToCart('كفتة مشوية',150)">أضف للسلة</button></div>
+        </article>
+        <article class="food-card">
+          <div class="food-emoji">🍗</div>
+          <h3>فراخ مشوية</h3>
+          <p>فراخ مشوية وتقديم شهي.</p>
+          <div class="food-bottom"><strong>180 جنيه</strong><button onclick="addToCart('فراخ مشوية',180)">أضف للسلة</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="order" class="section order-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">خطوة أخيرة</p>
+          <h2>سلة الطلب</h2>
+        </div>
+      </div>
+      <div class="order-layout">
+        <div class="panel">
+          <h3>المنتجات</h3>
+          <div id="cart-items"><p class="muted">السلة فارغة حاليًا.</p></div>
+          <div class="totals">
+            <p><span>سعر المنتجات</span><strong><span id="subtotal">0</span> جنيه</strong></p>
+            <p><span>رسوم التوصيل</span><strong>30 جنيه</strong></p>
+            <p class="grand-total"><span>الإجمالي النهائي</span><strong><span id="final-total">0</span> جنيه</strong></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>بيانات التوصيل</h3>
+          <form id="order-form">
+            <label for="customer-name">الاسم</label>
+            <input id="customer-name" type="text" placeholder="اكتب اسمك" required>
+            <label for="customer-phone">رقم الهاتف</label>
+            <input id="customer-phone" type="tel" inputmode="tel" placeholder="رقم هاتفك" required>
+            <label for="customer-address">عنوان التوصيل</label>
+            <textarea id="customer-address" rows="3" placeholder="اكتب عنوان التوصيل بالتفصيل" required></textarea>
+            <button class="submit-button" type="submit">تأكيد الطلب</button>
+            <p id="order-message" class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>BURGER <span>HOUSE</span></strong><p>شكرًا لثقتكم ❤️</p></footer>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

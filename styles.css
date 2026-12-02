@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--red:#e32636;--bg:#101010;--panel:#1b1b1b;--muted:#aaa;--line:#333}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px max(5%,calc((100% - 1100px)/2));background:#080808;border-bottom:2px solid var(--red);flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand span,footer span{color:var(--red)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#ddd}nav a:hover{color:var(--red)}
+.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#3a171b,#101010 65%)}
+.eyebrow{color:var(--red);font-weight:bold;margin:0 0 8px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.25;margin:8px 0}
+.hero p{color:#ccc}.button,button{border:0;border-radius:9px;background:var(--red);color:white;padding:12px 18px;font-weight:bold;cursor:pointer;font-size:15px}
+.button{display:inline-block;margin-top:12px}.button:hover,button:hover{background:#bd1b2a}
+.section{max-width:1100px;margin:auto;padding:55px 20px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+h2{font-size:30px;margin:0}.muted{color:var(--muted);font-size:14px}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.food-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}
+.food-card{transition:transform .15s,border-color .15s}.food-card:hover{transform:translateY(-3px);border-color:var(--red)}
+.food-emoji{font-size:54px;text-align:center;background:#252525;border-radius:12px;padding:16px}
+.food-card h3{margin:14px 0 4px}.food-card p{color:#bbb;margin:0 0 16px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.food-bottom strong{color:#ffd27a}
+.order-section{padding-top:25px}.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel h3{margin-top:0}.totals{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}
+.totals p{display:flex;justify-content:space-between;gap:10px;margin:8px 0}.grand-total{font-size:19px;color:#ffd27a;font-weight:bold}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #303030}
+.cart-row button{padding:6px 10px;font-size:13px}
+label{display:block;margin:12px 0 5px;color:#ddd}
+input,textarea{width:100%;padding:13px;border:1px solid #444;border-radius:8px;background:#111;color:white;font:inherit}
+input:focus,textarea:focus{outline:1px solid var(--red);border-color:var(--red)}
+.submit-button{width:100%;margin-top:16px}.form-message{min-height:24px;color:#ffd27a;font-size:14px}
+footer{text-align:center;background:#080808;padding:25px;color:#aaa;border-top:1px solid #292929}
+.login-wrap{max-width:470px;margin:55px auto;padding:0 18px}.login-wrap .panel{padding:28px}
+.dashboard-wrap{max-width:1000px;margin:35px auto;padding:0 18px}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.order-card{background:var(--panel);border:1px solid #444;border-right:4px solid var(--red);border-radius:12px;padding:18px;margin:15px 0}
+.order-card p{margin:5px 0;overflow-wrap:anywhere}.order-card select{padding:9px;background:#111;color:#fff;border:1px solid #555;border-radius:7px;margin-top:10px}
+.order-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.secondary{background:#444}.danger{background:#8e202b}
+@media(max-width:700px){.order-layout{grid-template-columns:1fr}.site-header{justify-content:center;text-align:center}nav{justify-content:center}.section-heading{align-items:start;flex-direction:column}}
+
+/* تحسين عرض أقسام المنيو */
+.category-title{color:var(--red);font-size:23px;margin:34px 0 14px}
+.food-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.food-card{min-width:0;padding:24px}
+.food-emoji{font-size:62px;padding:20px}
+.food-card h3{font-size:20px}
+.food-card p{min-height:48px}
+.food-bottom{flex-wrap:wrap}
+.food-bottom button{white-space:nowrap}
+@media(max-width:760px){
+  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .food-card{padding:15px}
+  .food-emoji{font-size:48px;padding:12px}
+  .food-card h3{font-size:17px}
+  .food-bottom{align-items:stretch;flex-direction:column}
+  .food-bottom button{width:100%;padding:10px 8px}
+}
+@media(max-width:390px){
+  .food-grid{grid-template-columns:1fr}
+  .food-card{padding:20px}
+  .food-bottom{flex-direction:row;align-items:center}
+}
